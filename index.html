@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RepTyping — Free SSC, RRB &amp; High Court Typing Test + Exam Calculators</title>
+  <meta name="description" content="Practice SSC CGL, CHSL, RRB NTPC & High Court typing tests online with Backspace Lock, exact WPM & error %. Includes Sarkari Form Age, Negative Marking & CGPA calculators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    .mono-text { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+    .word-span {
+      display: inline-block;
+      padding: 2px 5px;
+      margin: 2px 2px;
+      border-radius: 6px;
+      transition: background-color 0.12s, color 0.12s;
+    }
+    .word-active {
+      background: #dbeafe;
+      color: #1d4ed8;
+      box-shadow: 0 0 0 1.5px #93c5fd;
+    }
+    .word-correct {
+      color: #047857;
+      background: #ecfdf5;
+    }
+    .word-wrong {
+      color: #be123c;
+      background: #ffe4e6;
+      text-decoration: underline wavy #f43f5e;
+    }
+    .input-clean {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 13.5px;
+      color: #0f172a;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input-clean:focus {
+      outline: none;
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+    .lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #475569;
+      margin-bottom: 5px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Clean Light Header -->
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white font-extrabold text-lg flex items-center justify-center shadow-md shadow-sky-200">R</div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-lg text-slate-900 tracking-tight">Rep<span class="text-sky-600">Typing</span></h1>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200">EXAM EDITION</span>
+          </div>
+          <p class="text-[11px] text-slate-500">Sarkari Typing Test &amp; Exam Calculators • By Reb ToolBox</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <a href="https://sahilansari-ui.github.io/resumebiodata/" class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold border border-indigo-200 transition">Resume Maker</a>
+        <a href="https://sahilansari-ui.github.io/sarkariphotoresizer/" class="px-3 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-semibold border border-emerald-200 transition">Photo Resizer</a>
+        <a href="https://sahilansari-ui.github.io/notepress/" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold border border-slate-200 transition">NotePress PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mode Switcher Bar -->
+  <div class="bg-gradient-to-r from-sky-50 via-white to-emerald-50 border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex p-1 bg-white rounded-2xl border border-slate-200 shadow-sm w-full sm:w-auto">
+        <button id="tabTyping" type="button" onclick="switchMainTab('typing')"
+          class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm">
+          ⌨️ Exam Typing Test
+        </button>
+        <button id="tabCalc" type="button" onclick="switchMainTab('calc')"
+          class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900">
+          🧮 Age &amp; Score Calculators
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-600">
+        <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">✅ SSC / RRB / Court Formula</span>
+        <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">✅ Backspace Lock Mode</span>
+        <span class="px-2.5 py-1 rounded-full bg-white border border-slate-200 font-medium">✅ 100% Free &amp; Offline</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+    <!-- ==================== SECTION 1: TYPING TEST ==================== -->
+    <section id="typingSection" class="space-y-5">
+
+      <!-- Exam Presets & Settings Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-4 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Quick Exam Presets</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="applyPreset('ssc')" class="px-3 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">SSC CGL/CHSL (15m • 35 WPM)</button>
+            <button type="button" onclick="applyPreset('rrb')" class="px-3 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-bold transition">RRB NTPC (10m • Backspace Lock)</button>
+            <button type="button" onclick="applyPreset('court')" class="px-3 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">High Court / Police (10m • 35 WPM)</button>
+            <button type="button" onclick="applyPreset('quick')" class="px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold transition">⚡ 1-Min Speed Check</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div>
+            <label for="passageSelect" class="lbl">Practice Passage</label>
+            <select id="passageSelect" onchange="resetTest()" class="input-clean">
+              <option value="ssc">SSC CGL / CHSL Official Style</option>
+              <option value="rrb">Railway RRB NTPC Passage</option>
+              <option value="court">High Court &amp; Legal Typing</option>
+              <option value="economy">Indian Economy &amp; Digital India</option>
+              <option value="numbers">Data Entry &amp; Number Drill</option>
+            </select>
+          </div>
+          <div>
+            <label for="durationSelect" class="lbl">Timer Duration</label>
+            <select id="durationSelect" onchange="resetTest()" class="input-clean">
+              <option value="60" selected>1 Minute (Quick Warmup)</option>
+              <option value="120">2 Minutes</option>
+              <option value="300">5 Minutes</option>
+              <option value="600">10 Minutes (RRB / Court Exam)</option>
+              <option value="900">15 Minutes (SSC CGL/CHSL DEST)</option>
+            </select>
+          </div>
+          <div>
+            <label for="targetWpmSelect" class="lbl">Passing Speed Target</label>
+            <select id="targetWpmSelect" onchange="updateTargetInfo()" class="input-clean">
+              <option value="35" selected>35 WPM (SSC / Court Standard)</option>
+              <option value="30">30 WPM (RRB NTPC / Clerk)</option>
+              <option value="27">27 WPM (SSC CGL DEST 2000 Keys)</option>
+              <option value="40">40 WPM (Pro Speed Goal)</option>
+            </select>
+          </div>
+          <div class="flex flex-col justify-end">
+            <label class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 cursor-pointer">
+              <div>
+                <span class="text-xs font-bold text-slate-800 block">🔒 Backspace Lock</span>
+                <span class="text-[10.5px] text-slate-500">Strict RRB / Court Mode</span>
+              </div>
+              <input id="backspaceLock" type="checkbox" class="accent-sky-600 w-4 h-4 cursor-pointer" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Stats Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
+          <div id="statTimer" class="text-2xl font-extrabold text-sky-600 mono-text">01:00</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Time Left</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
+          <div id="statNetWpm" class="text-2xl font-extrabold text-slate-900 mono-text">0</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Net WPM</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
+          <div id="statAccuracy" class="text-2xl font-extrabold text-emerald-600 mono-text">100%</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Accuracy</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
+          <div id="statErrors" class="text-2xl font-extrabold text-rose-600 mono-text">0%</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Error %</div>
+        </div>
+        <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl border border-slate-200 p-3.5 text-center shadow-sm">
+          <div id="statKeys" class="text-2xl font-extrabold text-indigo-600 mono-text">0</div>
+          <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Keystrokes</div>
+        </div>
+      </div>
+
+      <!-- Typing Arena Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span id="testStateBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">Ready — Start typing below to start timer</span>
+            <span id="lockNotice" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-600 border border-rose-200">Backspace Locked!</span>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="finishTest()" class="px-3.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition">Check Result</button>
+            <button type="button" onclick="resetTest()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">↻ Restart</button>
+          </div>
+        </div>
+
+        <!-- Highlighted Passage Box -->
+        <div id="passageBox" class="h-44 sm:h-52 overflow-y-auto bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 text-base sm:text-lg leading-relaxed mono-text select-none"></div>
+
+        <!-- Typing Input Box -->
+        <div>
+          <textarea id="typingInput" rows="3" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
+            placeholder="Yahan click karke upar wala paragraph type karna shuru karo... Pehla akshar likhte hi timer apne aap start ho jayega."
+            class="w-full bg-white border-2 border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 rounded-2xl p-4 text-base mono-text text-slate-900 outline-none resize-none transition"></textarea>
+          <div class="flex flex-wrap justify-between items-center text-[11.5px] text-slate-500 mt-1.5 px-1">
+            <span>Tip: Space dabane par agla word active hoga • Mobile &amp; PC keyboard dono supported</span>
+            <span id="progressCount" class="font-semibold text-slate-700">Words: 0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Card (Appears on Finish) -->
+      <div id="resultCard" class="hidden bg-gradient-to-br from-white to-sky-50 rounded-2xl border-2 border-sky-300 p-6 shadow-md space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span id="verdictBadge" class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 mb-1.5">EXAM QUALIFIED</span>
+            <h2 class="text-xl font-extrabold text-slate-900">Your RepTyping Scorecard</h2>
+            <p id="verdictDetail" class="text-xs text-slate-600 mt-0.5"></p>
+          </div>
+          <button type="button" onclick="resetTest()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm shadow-sm transition">
+            Take Another Test →
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Net Speed</div>
+            <div id="resNetWpm" class="text-2xl font-extrabold text-sky-600 mt-0.5">0 WPM</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Gross Speed</div>
+            <div id="resGrossWpm" class="text-2xl font-extrabold text-slate-800 mt-0.5">0 WPM</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Accuracy / Error</div>
+            <div id="resAccErr" class="text-xl font-extrabold text-emerald-600 mt-0.5">100% / 0%</div>
+          </div>
+          <div class="bg-white rounded-xl border border-slate-200 p-3">
+            <div class="text-[11px] font-bold text-slate-500 uppercase">Keystrokes / Mistakes</div>
+            <div id="resKeyMis" class="text-xl font-extrabold text-indigo-600 mt-0.5">0 / 0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 2: SARKARI EXAM CALCULATORS ==================== -->
+    <section id="calcSection" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+      <!-- 1. Exact Sarkari Form Age Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200">Tool 1</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">Sarkari Form Age Calculator</h2>
+          <p class="text-xs text-slate-500">Check exact Years, Months &amp; Days as on official notification cut-off date.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div>
+            <label for="ageDob" class="lbl">Your Date of Birth (DOB)</label>
+            <input id="ageDob" type="date" value="1999-05-15" class="input-clean" />
+          </div>
+          <div>
+            <label for="ageTarget" class="lbl">Age As On (Cut-Off Date)</label>
+            <input id="ageTarget" type="date" class="input-clean" />
+            <div class="flex flex-wrap gap-1.5 mt-1.5">
+              <button type="button" onclick="setCutoff('2026-08-01')" class="text-[10.5px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 text-slate-600 font-semibold">01 Aug 2026</button>
+              <button type="button" onclick="setCutoff('2027-01-01')" class="text-[10.5px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 text-slate-600 font-semibold">01 Jan 2027</button>
+              <button type="button" onclick="setCutoff('2027-08-01')" class="text-[10.5px] px-2 py-0.5 rounded bg-slate-100 hover:bg-sky-50 text-slate-600 font-semibold">01 Aug 2027</button>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="ageMin" class="lbl">Min Age (Opt.)</label>
+              <input id="ageMin" type="number" value="18" class="input-clean" />
+            </div>
+            <div>
+              <label for="ageMax" class="lbl">Max Age (Opt.)</label>
+              <input id="ageMax" type="number" value="27" class="input-clean" />
+            </div>
+          </div>
+          <button type="button" onclick="calcAge()" class="w-full py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">Calculate Exact Age</button>
+        </div>
+
+        <div id="ageResultBox" class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-1.5">
+          <div id="ageMainOut" class="text-lg font-extrabold text-sky-900">--</div>
+          <div id="ageSubOut" class="text-xs text-slate-600"></div>
+          <div id="ageEligOut" class="text-xs font-bold pt-1"></div>
+        </div>
+      </div>
+
+      <!-- 2. Negative Marking Score Calculator -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">Tool 2</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">Negative Marking Calculator</h2>
+          <p class="text-xs text-slate-500">Calculate exact SSC, NEET, UPSC, Banking &amp; RRB answer-key raw marks.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="setNegPreset(2, 0.5, 100)" class="text-[11px] px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">SSC (+2 / -0.5)</button>
+          <button type="button" onclick="setNegPreset(4, 1, 180)" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold">NEET (+4 / -1)</button>
+          <button type="button" onclick="setNegPreset(2, 0.6667, 100)" class="text-[11px] px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 font-bold">UPSC (+2 / -1/3)</button>
+          <button type="button" onclick="setNegPreset(1, 0.25, 100)" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 border border-slate-200 font-bold">Bank/RRB (+1 / -0.25)</button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="negTotalQ" class="lbl">Total Questions</label>
+            <input id="negTotalQ" type="number" value="100" class="input-clean" />
+          </div>
+          <div>
+            <label for="negCorrect" class="lbl">Correct Answers</label>
+            <input id="negCorrect" type="number" value="72" class="input-clean" />
+          </div>
+          <div>
+            <label for="negWrong" class="lbl">Wrong Answers</label>
+            <input id="negWrong" type="number" value="14" class="input-clean" />
+          </div>
+          <div>
+            <label for="negPlus" class="lbl">Marks per Right (+)</label>
+            <input id="negPlus" type="number" step="0.25" value="2" class="input-clean" />
+          </div>
+          <div class="col-span-2">
+            <label for="negMinus" class="lbl">Negative Marks per Wrong (-)</label>
+            <input id="negMinus" type="number" step="0.01" value="0.5" class="input-clean" />
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 space-y-1">
+          <div id="negScoreOut" class="text-xl font-extrabold text-emerald-900">137.00 / 200</div>
+          <div id="negMetaOut" class="text-xs text-slate-600">Percentage: 68.50% • Attempt Accuracy: 83.7%</div>
+        </div>
+      </div>
+
+      <!-- 3. Marks Percentage & CGPA Converter -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 p-5 shadow-sm space-y-4">
+        <div>
+          <span class="text-[10.5px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">Tool 3</span>
+          <h2 class="text-lg font-extrabold text-slate-900 mt-2">Marks % &amp; CGPA Converter</h2>
+          <p class="text-xs text-slate-500">Convert 10th/12th/Graduation marks or CGPA to exact percentage for online forms.</p>
+        </div>
+
+        <div class="space-y-2.5 pb-3 border-b border-slate-100">
+          <p class="text-xs font-extrabold text-slate-700">Marks to Percentage</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="mObt" class="lbl">Marks Obtained</label>
+              <input id="mObt" type="number" value="412" class="input-clean" />
+            </div>
+            <div>
+              <label for="mMax" class="lbl">Maximum Marks</label>
+              <input id="mMax" type="number" value="500" class="input-clean" />
+            </div>
+          </div>
+          <div id="marksPctOut" class="bg-indigo-50/80 border border-indigo-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-indigo-900">
+            82.40% (First Division)
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <p class="text-xs font-extrabold text-slate-700">CGPA to Percentage</p>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="cgpaVal" class="lbl">Your CGPA</label>
+              <input id="cgpaVal" type="number" step="0.01" max="10" value="8.2" class="input-clean" />
+            </div>
+            <div>
+              <label for="cgpaMult" class="lbl">Formula</label>
+              <select id="cgpaMult" class="input-clean">
+                <option value="9.5" selected>CBSE / Standard (× 9.5)</option>
+                <option value="10">10-Point (× 10)</option>
+                <option value="9.0">State Univ (× 9.0)</option>
+              </select>
+            </div>
+          </div>
+          <div id="cgpaPctOut" class="bg-amber-50/80 border border-amber-200 rounded-xl px-3.5 py-2.5 text-sm font-extrabold text-amber-900">
+            8.20 CGPA = 77.90%
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Adsterra Native Banner Slot -->
+    <section class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 text-center shadow-sm">
+      <p class="text-[10px] uppercase tracking-widest text-slate-400 mb-2">Sponsored</p>
+      <div class="min-h-[90px] flex items-center justify-center overflow-hidden">
+        <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/92cb693e2ae158b574c618b404f75177"></script>
+        <div id="container-92cb693e2ae158b574c618b404f75177"></div>
+      </div>
+    </section>
+
+    <!-- Reb ToolBox Ecosystem Banner -->
+    <section class="bg-gradient-to-r from-sky-600 to-blue-700 rounded-2xl p-5 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg shadow-sky-100">
+      <div>
+        <h3 class="font-extrabold text-base">Complete Free Sarkari Exam Toolkit by Reb ToolBox</h3>
+        <p class="text-xs text-sky-100 mt-1">Resize form photos to 20KB/50KB, convert dark coaching PDFs to white books, or make a zero-watermark resume free.</p>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <a href="https://t.me/rebtoolbox_in" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-white text-sky-700 font-bold text-xs hover:bg-sky-50 transition">Join Telegram Channel</a>
+        <a href="https://sahilansari-ui.github.io/resumebiodata/" class="px-4 py-2 rounded-xl bg-white/15 border border-white/30 text-white font-bold text-xs hover:bg-white/25 transition">Free Resume Maker</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Privacy & Legal Disclaimer Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 px-4 text-center text-xs text-slate-500 space-y-2 mt-6">
+    <p class="font-bold text-slate-700">RepTyping • Part of Reb ToolBox Free Student &amp; Exam Practice Network</p>
+    <p class="max-w-3xl mx-auto text-[11px] text-slate-500 leading-relaxed">
+      🔒 <b>100% Client-Side &amp; Legal Disclaimer:</b> All typing practice metrics and exam calculations run strictly inside your browser with zero file uploads, zero tracking, and zero server storage. RepTyping is an independent educational practice utility and is not affiliated with SSC, RRB, NTA, UPSC, High Courts, or any government department. Always verify official age limits and marking schemes from the respective exam notification.
+    </p>
+  </footer>
+
+  <script>
+    const el = (id) => document.getElementById(id);
+
+    const PASSAGES = {
+      ssc: "Digital governance in India has transformed how citizens access public services, submit online applications, and verify official records from remote towns and villages. With faster internet connectivity and simple mobile portals, students can now fill examination forms, download admit cards, and practice skill tests directly from home without waiting in long queues. Regular typing practice with proper finger placement builds both speed and accuracy. Instead of rushing through sentences and making frequent mistakes, candidates should focus on steady rhythm, clean punctuation, and reading two words ahead while typing. In competitive skill tests like SSC CGL and CHSL, maintaining an error percentage below the prescribed threshold is just as important as achieving thirty five words per minute.",
+      rrb: "Indian Railways operates one of the largest rail networks in the world, connecting metropolitan cities, industrial hubs, and rural stations every single day. Modern station management relies heavily on accurate computerized entries, passenger reservation updates, freight tracking, and timely dispatch reports. During the Railway NTPC typing skill test, candidates are evaluated on clean speed without relying on the backspace key. Developing muscle memory for common English words reduces hesitation and keeps the mind calm under timed pressure. Practicing ten minutes daily with strict focus on avoiding spelling errors helps aspirants comfortably cross the thirty words per minute qualifying mark with high confidence.",
+      court: "The timely delivery of justice depends not only on sound legal interpretation but also on accurate documentation, properly typed court orders, and well maintained case files. Junior judicial assistants and stenographers play a vital role in recording proceedings clearly and verifying dates, party names, and statutory references without typographical errors. A disciplined typist sits upright, keeps wrists relaxed above the keyboard, and avoids looking down at the keys while transcribing paragraphs. Consistency over several weeks turns slow effort into smooth automatic motion, enabling candidates to clear strict judicial and police clerical typing examinations effortlessly.",
+      economy: "Small businesses, local workshops, and digital entrepreneurs form the backbone of regional economic growth across India. From precision manufacturing units in industrial estates to independent service providers using cloud platforms, modern work rewards people who combine practical trade knowledge with basic computer literacy. Learning spreadsheet formatting, crisp document writing, and fast keyboard navigation saves hours every week and opens doors to better career opportunities. Even twenty minutes of structured daily skill improvement compounds into a major professional advantage within a few months.",
+      numbers: "Order 4025 dispatched 180 units on 14 March 2026 with invoice value Rs 48500 and GST code 05ABCP1234F1Z2. Batch 79 recorded 94.5 percent quality clearance across 12 shifts from 08:30 AM to 05:15 PM. Warehouse register entries 1042, 1089, and 1156 were verified against weighbridge slip 29480 kg gross and 11230 kg tare weight. Accurate data entry requires calm attention to digits, decimal points, dates, and uppercase codes so billing sheets remain error free during monthly audits."
+    };
+
+    let words = [];
+    let timerId = null;
+    let totalSeconds = 60;
+    let remainingSeconds = 60;
+    let started = false;
+    let finished = false;
+    let startTimestamp = 0;
+
+    function switchMainTab(tab) {
+      const isTyping = tab === 'typing';
+      el('typingSection').classList.toggle('hidden', !isTyping);
+      el('calcSection').classList.toggle('hidden', isTyping);
+
+      el('tabTyping').className = isTyping
+        ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition bg-sky-600 text-white shadow-sm'
+        : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+
+      el('tabCalc').className = !isTyping
+        ? 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition bg-emerald-600 text-white shadow-sm'
+        : 'flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-sm font-bold transition text-slate-600 hover:text-slate-900';
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function buildPassageWords() {
+      const base = PASSAGES[el('passageSelect').value] || PASSAGES.ssc;
+      const fullText = `${base} ${base} ${base} ${base}`;
+      words = fullText.trim().split(/\s+/);
+      const box = el('passageBox');
+      box.innerHTML = words.map((w, i) => `<span id="w_${i}" class="word-span ${i === 0 ? 'word-active' : ''}">${w}</span>`).join(' ');
+      box.scrollTop = 0;
+    }
+
+    function applyPreset(name) {
+      if (name === 'ssc') {
+        el('passageSelect').value = 'ssc';
+        el('durationSelect').value = '900';
+        el('targetWpmSelect').value = '35';
+        el('backspaceLock').checked = false;
+      } else if (name === 'rrb') {
+        el('passageSelect').value = 'rrb';
+        el('durationSelect').value = '600';
+        el('targetWpmSelect').value = '30';
+        el('backspaceLock').checked = true;
+      } else if (name === 'court') {
+        el('passageSelect').value = 'court';
+        el('durationSelect').value = '600';
+        el('targetWpmSelect').value = '35';
+        el('backspaceLock').checked = true;
+      } else {
+        el('passageSelect').value = 'ssc';
+        el('durationSelect').value = '60';
+        el('targetWpmSelect').value = '35';
+        el('backspaceLock').checked = false;
+      }
+      resetTest();
+      el('typingInput').focus();
+    }
+
+    function updateTargetInfo() {
+      if (finished) finishTest();
+    }
+
+    function resetTest() {
+      clearInterval(timerId);
+      timerId = null;
+      totalSeconds = parseInt(el('durationSelect').value, 10) || 60;
+      remainingSeconds = totalSeconds;
+      started = false;
+      finished = false;
+      startTimestamp = 0;
+
+      el('typingInput').value = '';
+      el('typingInput').disabled = false;
+      el('statTimer').textContent = formatTime(remainingSeconds);
+      el('statNetWpm').textContent = '0';
+      el('statAccuracy').textContent = '100%';
+      el('statErrors').textContent = '0%';
+      el('statKeys').textContent = '0';
+      el('progressCount').textContent = 'Words: 0';
+      el('testStateBadge').textContent = 'Ready — Start typing below to start timer';
+      el('testStateBadge').className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600';
+      el('resultCard').classList.add('hidden');
+      el('lockNotice').classList.add('hidden');
+
+      buildPassageWords();
+    }
+
+    function computeMetrics() {
+      const val = el('typingInput').value;
+      const typedChars = val.length;
+      const endsWithSpace = /\s$/.test(val);
+      const tokens = val.trim() ? val.trim().split(/\s+/) : [];
+      const completedCount = endsWithSpace ? tokens.length : Math.max(0, tokens.length - 1);
+
+      let correctWords = 0;
+      let wrongWords = 0;
+      let wrongChars = 0;
+
+      for (let i = 0; i < completedCount && i < words.length; i++) {
+        if (tokens[i] === words[i]) {
+          correctWords++;
+        } else {
+          wrongWords++;
+          wrongChars += Math.max(words[i].length, tokens[i].length);
+        }
+      }
+
+      const activeIdx = Math.min(words.length - 1, completedCount);
+      if (!endsWithSpace && tokens.length > 0 && activeIdx < words.length) {
+        const curTyped = tokens[tokens.length - 1];
+        const targetW = words[activeIdx];
+        for (let c = 0; c < curTyped.length; c++) {
+          if (curTyped[c] !== targetW[c]) wrongChars++;
+        }
+      }
+
+      const elapsedSec = started ? Math.max(1, (Date.now() - startTimestamp) / 1000) : 1;
+      const elapsedMin = elapsedSec / 60;
+      const grossWpm = Math.round((typedChars / 5) / elapsedMin);
+      const netWpm = Math.max(0, Math.round(((typedChars - wrongChars) / 5) / elapsedMin));
+      const accuracy = typedChars > 0 ? Math.max(0, Math.min(100, ((typedChars - wrongChars) / typedChars) * 100)) : 100;
+      const errorPct = Math.max(0, 100 - accuracy);
+
+      return { typedChars, completedCount, activeIdx, correctWords, wrongWords, wrongChars, grossWpm, netWpm, accuracy, errorPct };
+    }
+
+    function updateTypingUI() {
+      const m = computeMetrics();
+      const val = el('typingInput').value;
+      const tokens = val.trim() ? val.trim().split(/\s+/) : [];
+
+      const renderLimit = Math.min(words.length, m.activeIdx + 15);
+      for (let i = 0; i < renderLimit; i++) {
+        const span = el(`w_${i}`);
+        if (!span) continue;
+        if (i < m.completedCount) {
+          span.className = tokens[i] === words[i] ? 'word-span word-correct' : 'word-span word-wrong';
+        } else if (i === m.activeIdx) {
+          span.className = 'word-span word-active';
+        } else {
+          span.className = 'word-span';
+        }
+      }
+
+      const activeSpan = el(`w_${m.activeIdx}`);
+      if (activeSpan) {
+        const box = el('passageBox');
+        const targetTop = activeSpan.offsetTop - box.offsetTop - 42;
+        if (Math.abs(box.scrollTop - targetTop) > 28) {
+          box.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        }
+      }
+
+      el('statNetWpm').textContent = m.netWpm;
+      el('statAccuracy').textContent = `${m.accuracy.toFixed(1)}%`;
+      el('statErrors').textContent = `${m.errorPct.toFixed(1)}%`;
+      el('statKeys').textContent = m.typedChars;
+      el('progressCount').textContent = `Words: ${m.completedCount} (Wrong: ${m.wrongWords})`;
+    }
+
+    function finishTest() {
+      clearInterval(timerId);
+      timerId = null;
+      finished = true;
+      el('typingInput').disabled = true;
+
+      const m = computeMetrics();
+      const targetWpm = parseInt(el('targetWpmSelect').value, 10) || 35;
+      const passed = m.netWpm >= targetWpm && m.errorPct <= 7.0;
+
+      el('testStateBadge').textContent = 'Test Completed';
+      el('testStateBadge').className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+      el('resNetWpm').textContent = `${m.netWpm} WPM`;
+      el('resGrossWpm').textContent = `${m.grossWpm} WPM`;
+      el('resAccErr').textContent = `${m.accuracy.toFixed(1)}% / ${m.errorPct.toFixed(1)}%`;
+      el('resKeyMis').textContent = `${m.typedChars} / ${m.wrongWords}`;
+
+      if (passed) {
+        el('verdictBadge').textContent = `✅ QUALIFIED (Target: ${targetWpm} WPM)`;
+        el('verdictBadge').className = 'inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 mb-1.5';
+        el('verdictDetail').textContent = `Shabaash! Tumhari Net Speed (${m.netWpm} WPM) aur Error (${m.errorPct.toFixed(1)}%) dono exam standard pass kar rahe hain.`;
+      } else {
+        el('verdictBadge').textContent = `⚡ KEEP PRACTICING (Target: ${targetWpm} WPM, Error ≤ 7%)`;
+        el('verdictBadge').className = 'inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 mb-1.5';
+        el('verdictDetail').textContent = `Target ${targetWpm} WPM aur ≤7% error ke liye thodi aur daily practice karo — speed aur accuracy dono jaldi badhengi.`;
+      }
+
+      el('resultCard').classList.remove('hidden');
+      el('resultCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function triggerLockToast() {
+      el('lockNotice').classList.remove('hidden');
+      setTimeout(() => el('lockNotice').classList.add('hidden'), 1200);
+    }
+
+    el('typingInput').addEventListener('keydown', (e) => {
+      if (el('backspaceLock').checked && (e.key === 'Backspace' || e.key === 'Delete')) {
+        e.preventDefault();
+        triggerLockToast();
+      }
+    });
+
+    // Android / Mobile keyboard Backspace Lock support
+    el('typingInput').addEventListener('beforeinput', (e) => {
+      if (el('backspaceLock').checked && (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward' || e.inputType === 'deleteWordBackward')) {
+        e.preventDefault();
+        triggerLockToast();
+      }
+    });
+
+    el('typingInput').addEventListener('input', () => {
+      if (finished) return;
+      if (!started && el('typingInput').value.length > 0) {
+        started = true;
+        startTimestamp = Date.now();
+        el('testStateBadge').textContent = '⏱️ Test Running...';
+        el('testStateBadge').className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200';
+        timerId = setInterval(() => {
+          remainingSeconds--;
+          el('statTimer').textContent = formatTime(Math.max(0, remainingSeconds));
+          updateTypingUI();
+          if (remainingSeconds <= 0) finishTest();
+        }, 1000);
+      }
+      updateTypingUI();
+    });
+
+    // ==================== CALCULATORS LOGIC ====================
+    function setCutoff(isoDate) {
+      el('ageTarget').value = isoDate;
+      calcAge();
+    }
+
+    function calcAge() {
+      const dobVal = el('ageDob').value;
+      const tgtVal = el('ageTarget').value;
+      if (!dobVal || !tgtVal) return;
+
+      const dob = new Date(dobVal + 'T00:00:00');
+      const tgt = new Date(tgtVal + 'T00:00:00');
+
+      if (tgt < dob) {
+        el('ageMainOut').textContent = 'Cut-off date DOB se pehle hai!';
+        el('ageSubOut').textContent = '';
+        el('ageEligOut').textContent = '';
+        return;
+      }
+
+      let years = tgt.getFullYear() - dob.getFullYear();
+      let months = tgt.getMonth() - dob.getMonth();
+      let days = tgt.getDate() - dob.getDate();
+
+      if (days < 0) {
+        months--;
+        const prevMonthDays = new Date(tgt.getFullYear(), tgt.getMonth(), 0).getDate();
+        days += prevMonthDays;
+      }
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      const totalDays = Math.floor((tgt - dob) / (1000 * 60 * 60 * 24));
+      el('ageMainOut').textContent = `${years} Years, ${months} Months, ${days} Days`;
+      el('ageSubOut').textContent = `Total: ${totalDays.toLocaleString()} Days (${years * 12 + months} Months)`;
+
+      const minA = parseFloat(el('ageMin').value);
+      const maxA = parseFloat(el('ageMax').value);
+      if (!isNaN(minA) && !isNaN(maxA)) {
+        const exactAge = years + months / 12 + days / 365.25;
+        if (exactAge >= minA && exactAge <= maxA) {
+          el('ageEligOut').textContent = `✅ Eligible for ${minA}–${maxA} Years Age Limit`;
+          el('ageEligOut').className = 'text-xs font-bold pt-1 text-emerald-700';
+        } else if (exactAge < minA) {
+          el('ageEligOut').textContent = `⚠️ Underage (Minimum required: ${minA} Years)`;
+          el('ageEligOut').className = 'text-xs font-bold pt-1 text-amber-700';
+        } else {
+          el('ageEligOut').textContent = `❌ Above General Limit of ${maxA} Years (Check OBC/SC/ST relaxation)`;
+          el('ageEligOut').className = 'text-xs font-bold pt-1 text-rose-600';
+        }
+      }
+    }
+
+    function setNegPreset(plus, minus, totalQ) {
+      el('negPlus').value = plus;
+      el('negMinus').value = minus;
+      el('negTotalQ').value = totalQ;
+      calcNeg();
+    }
+
+    function calcNeg() {
+      const totalQ = Math.max(1, parseFloat(el('negTotalQ').value) || 0);
+      const right = Math.max(0, parseFloat(el('negCorrect').value) || 0);
+      const wrong = Math.max(0, parseFloat(el('negWrong').value) || 0);
+      const plus = Math.max(0, parseFloat(el('negPlus').value) || 0);
+      const minus = Math.max(0, parseFloat(el('negMinus').value) || 0);
+
+      const maxMarks = totalQ * plus;
+      const finalScore = (right * plus) - (wrong * minus);
+      const pct = maxMarks > 0 ? (finalScore / maxMarks) * 100 : 0;
+      const attempted = right + wrong;
+      const acc = attempted > 0 ? (right / attempted) * 100 : 0;
+
+      el('negScoreOut').textContent = `${finalScore.toFixed(2)} / ${maxMarks.toFixed(0)} Marks`;
+      el('negMetaOut').textContent = `Percentage: ${pct.toFixed(2)}% • Attempted: ${attempted}/${totalQ} • Accuracy: ${acc.toFixed(1)}%`;
+    }
+
+    function calcMarksAndCgpa() {
+      const obt = parseFloat(el('mObt').value) || 0;
+      const max = Math.max(1, parseFloat(el('mMax').value) || 1);
+      const pct = (obt / max) * 100;
+      const div = pct >= 60 ? 'First Division' : (pct >= 45 ? 'Second Division' : (pct >= 33 ? 'Third Division' : 'Below Passing'));
+      el('marksPctOut').textContent = `${pct.toFixed(2)}% (${div})`;
+
+      const cgpa = parseFloat(el('cgpaVal').value) || 0;
+      const mult = parseFloat(el('cgpaMult').value) || 9.5;
+      el('cgpaPctOut').textContent = `${cgpa.toFixed(2)} CGPA = ${(cgpa * mult).toFixed(2)}%`;
+    }
+
+    const todayStr = new Date().toISOString().split('T')[0];
+    el('ageTarget').value = todayStr;
+    ['ageDob', 'ageTarget', 'ageMin', 'ageMax'].forEach(id => el(id).addEventListener('input', calcAge));
+    ['negTotalQ', 'negCorrect', 'negWrong', 'negPlus', 'negMinus'].forEach(id => el(id).addEventListener('input', calcNeg));
+    ['mObt', 'mMax', 'cgpaVal', 'cgpaMult'].forEach(id => el(id).addEventListener('input', calcMarksAndCgpa));
+
+    resetTest();
+    calcAge();
+    calcNeg();
+    calcMarksAndCgpa();
+  </script>
+</body>
+</html>
