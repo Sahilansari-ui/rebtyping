@@ -11,7 +11,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-BASE_URL = "https://sahilansari-ui.github.io/reptyping"
+BASE_URL = "https://sahilansari-ui.github.io/rebtyping"
 RESUME_URL = "https://sahilansari-ui.github.io/resumebiodata/"
 BRAND_NAME = "Reb ToolBox"
 MAX_POSTS_PER_DAY = 2
@@ -147,8 +147,8 @@ def render_ai_lifestyle(bg, badge, headline, spec1, spec2):
 
     draw.text((58, max(1130, y + 18)), f"{spec2} • 100% Free & Offline", fill="#e2e8f0", font=f_sub)
     draw.rounded_rectangle([58, 1255, 942, 1365], radius=24, fill="#ffffff")
-    draw.text((195, 1290), "OPEN REPTYPING FREE ->", fill="#0c4a6e", font=f_cta)
-    draw.text((220, 1405), "sahilansari-ui.github.io/reptyping", fill="#cbd5e1", font=f_url)
+    draw.text((195, 1290), "OPEN rebtyping FREE ->", fill="#0c4a6e", font=f_cta)
+    draw.text((220, 1405), "sahilansari-ui.github.io/rebtyping", fill="#cbd5e1", font=f_url)
     return img
 
 def render_comparison_card(badge, headline, spec1, spec2):
@@ -188,7 +188,7 @@ def render_comparison_card(badge, headline, spec1, spec2):
 
     draw.rounded_rectangle([520, 385, 945, 960], radius=26, fill="#ffffff", outline="#0284c7", width=5)
     draw.rounded_rectangle([550, 415, 895, 475], radius=14, fill="#0284c7")
-    draw.text((578, 429), "REPTYPING FREE", fill="#ffffff", font=f_lbl)
+    draw.text((578, 429), "rebtyping FREE", fill="#ffffff", font=f_lbl)
     draw.rounded_rectangle([550, 515, 915, 720], radius=16, fill="#f0f9ff", outline="#38bdf8", width=3)
     draw.text((575, 560), "EXAM ACCURATE", fill="#0c4a6e", font=f_lbl)
     draw.text((575, 615), spec1[:24], fill="#0369a1", font=f_txt)
@@ -203,7 +203,7 @@ def render_comparison_card(badge, headline, spec1, spec2):
 
     draw.rounded_rectangle([55, 1215, 945, 1335], radius=24, fill="#0284c7")
     draw.text((195, 1254), "START FREE PRACTICE ->", fill="#ffffff", font=f_cta)
-    draw.text((220, 1385), "sahilansari-ui.github.io/reptyping", fill="#475569", font=f_url)
+    draw.text((220, 1385), "sahilansari-ui.github.io/rebtyping", fill="#475569", font=f_url)
     return img
 
 def render_clean_sky_card(badge, headline, spec1, spec2):
@@ -248,7 +248,7 @@ def render_clean_sky_card(badge, headline, spec1, spec2):
 
     draw.rounded_rectangle([95, 1215, 905, 1330], radius=24, fill="#0284c7")
     draw.text((220, 1252), "TRY FREE TOOL NOW ->", fill="#ffffff", font=f_cta)
-    draw.text((220, 1378), "sahilansari-ui.github.io/reptyping", fill="#64748b", font=f_url)
+    draw.text((220, 1378), "sahilansari-ui.github.io/rebtyping", fill="#64748b", font=f_url)
     return img
 
 def render_pastel_editorial(seq, badge, headline, spec1, spec2):
@@ -290,8 +290,8 @@ def render_pastel_editorial(seq, badge, headline, spec1, spec2):
         by += 70
 
     draw.rounded_rectangle([85, 1215, 915, 1330], radius=24, fill=accent_col)
-    draw.text((205, 1252), "OPEN REPTYPING ->", fill="#ffffff", font=f_cta)
-    draw.text((220, 1380), "sahilansari-ui.github.io/reptyping", fill="#64748b", font=f_url)
+    draw.text((205, 1252), "OPEN rebtyping ->", fill="#ffffff", font=f_cta)
+    draw.text((220, 1380), "sahilansari-ui.github.io/rebtyping", fill="#64748b", font=f_url)
     return img
 
 def build_post():
@@ -384,7 +384,7 @@ def build_post():
     )
 
     meta = {
-        "site": "reptyping",
+        "site": "rebtyping",
         "seq": seq,
         "post_date": today_str,
         "posts_today": new_posts_today,
@@ -402,13 +402,13 @@ def build_post():
     with open("last_post.json", "w", encoding="utf-8") as f:
         json.dump(meta, f, ensure_ascii=False, indent=2)
 
-    print(f"Built unique RepTyping post #{seq + 1} (today {new_posts_today}/{MAX_POSTS_PER_DAY}, style {style_idx}): {out_path}")
+    print(f"Built unique rebtyping post #{seq + 1} (today {new_posts_today}/{MAX_POSTS_PER_DAY}, style {style_idx}): {out_path}")
 
 def send_telegram_photo(token, chat_id, meta):
-    boundary = "----RepTypingBoundary98765"
+    boundary = "----rebtypingBoundary98765"
     reply_markup = json.dumps({
         "inline_keyboard": [
-            [{"text": "⌨️ Open RepTyping & Calculators Free", "url": meta["page_url"]}],
+            [{"text": "⌨️ Open rebtyping & Calculators Free", "url": meta["page_url"]}],
             [{"text": "💼 Free Resume & Shaadi Biodata Maker", "url": RESUME_URL}],
         ]
     })
