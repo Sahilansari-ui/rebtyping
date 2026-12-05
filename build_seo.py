@@ -2,7 +2,7 @@ import os
 import html
 from datetime import datetime, timezone
 
-BASE_URL = "https://sahilansari-ui.github.io/reptyping"
+BASE_URL = "https://sahilansari-ui.github.io/rebtyping"
 RESUME_URL = "https://sahilansari-ui.github.io/resumebiodata/"
 RESIZER_URL = "https://sahilansari-ui.github.io/sarkariphotoresizer/"
 NOTEPRESS_URL = "https://sahilansari-ui.github.io/notepress/"
@@ -135,7 +135,7 @@ def main():
 <body>
   <div class="wrap">
     <div class="topbar">
-      <a class="brand" href="../index.html">RepTyping &bull; {BRAND_NAME}</a>
+      <a class="brand" href="../index.html">rebtyping &bull; {BRAND_NAME}</a>
       <div class="navs">
         <a class="navlink" href="{RESUME_URL}">Resume Maker</a>
         <a class="navlink" href="{RESIZER_URL}">Photo Resizer</a>
@@ -185,7 +185,7 @@ def main():
     </div>
 
     <footer>
-      &copy; 2026 {BRAND_NAME} &bull; RepTyping Free Practice Utility<br>
+      &copy; 2026 {BRAND_NAME} &bull; rebtyping Free Practice Utility<br>
       100% Client-Side Browser Tool: Zero file uploads and zero server data storage. Independent educational practice tool &mdash; not affiliated with SSC, RRB, NTA, UPSC, High Courts, or any government body.
     </footer>
   </div>
@@ -206,7 +206,7 @@ def main():
     with open("robots.txt", "w", encoding="utf-8") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n")
 
-    print(f"Built {len(TOPICS)} RepTyping SEO pages + sitemap.xml + robots.txt.")
+    print(f"Built {len(TOPICS)} rebtyping SEO pages + sitemap.xml + robots.txt.")
 
 if __name__ == "__main__":
     main()
