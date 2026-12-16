@@ -189,6 +189,7 @@ def main():
       100% Client-Side Browser Tool: Zero file uploads and zero server data storage. Independent educational practice tool &mdash; not affiliated with SSC, RRB, NTA, UPSC, High Courts, or any government body.
     </footer>
   </div>
+  <script src="https://sahilansari-ui.github.io/share-widget.js" defer></script>
 </body>
 </html>
 """
