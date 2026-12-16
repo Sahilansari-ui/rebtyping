@@ -35,7 +35,7 @@ TOPICS = [
     ("office-job-english-typing-test-30-wpm", "Office & Back-Office 30 WPM Typing Test", "OFFICE JOB", "30-40 WPM Job Check", "Resume Speed Verification", "Test and improve your English typing speed before office executive and DEO interviews."),
     ("mobile-otg-keyboard-typing-test-online", "Mobile OTG Keyboard Typing Test Free", "MOBILE OTG", "Phone Chrome Friendly", "Fast Auto-Scroll Passage", "Practice SSC and RRB typing on Android phone using an OTG keyboard — zero app needed."),
     ("sarkari-form-age-calculator-cutoff-date", "Sarkari Form Age Calculator (Cut-Off Date)", "AGE CALCULATOR", "Exact Years, Months, Days", "18-27 / 30 Eligibility Check", "Calculate exact age as on official SSC, UPSC, Police or Railway notification cut-off date."),
-    ("ssc-cgl-chsl-age-limit-calculator-2026", "SSC CGL & CHSL Age Limit Calculator", "SSC AGE CHECK", "01 Aug / 01 Jan Presets", "Instant Eligibility Status", "Verify if your Date of Birth fits SSC 18-27, 18-30 or 18-32 age criteria accurately."),
+    ("ssc-cgl-chsl-age-limit-calculator-2026-2027", "SSC CGL & CHSL Age Limit Calculator", "SSC AGE CHECK", "01 Aug / 01 Jan Presets", "Instant Eligibility Status", "Verify if your Date of Birth fits SSC 18-27, 18-30 or 18-32 age criteria accurately."),
     ("rrb-railway-age-eligibility-calculator", "Railway RRB NTPC & Group D Age Calculator", "RRB AGE CHECK", "Exact Day-by-Day Age", "Zero Confusion Result", "Check your exact age in years, months and days before filling Railway recruitment forms."),
     ("up-police-agniveer-age-calculator-online", "Police & Agniveer Age Limit Calculator", "DEFENCE AGE", "Min & Max Limit Checker", "100% Free Offline Tool", "Verify exact DOB eligibility for UP Police, Delhi Police, NDA, CDS and Agniveer forms."),
     ("ssc-negative-marking-score-calculator", "SSC Negative Marking Score Calculator", "SSC MARKS", "+2 Right / -0.50 Wrong", "Raw Score & Accuracy %", "Enter right and wrong answers from your SSC answer key to get exact raw marks instantly."),
@@ -185,7 +185,7 @@ def main():
     </div>
 
     <footer>
-      &copy; 2026 {BRAND_NAME} &bull; rebtyping Free Practice Utility<br>
+      &copy; 2026-2027 {BRAND_NAME} &bull; rebtyping Free Practice Utility<br>
       100% Client-Side Browser Tool: Zero file uploads and zero server data storage. Independent educational practice tool &mdash; not affiliated with SSC, RRB, NTA, UPSC, High Courts, or any government body.
     </footer>
   </div>
